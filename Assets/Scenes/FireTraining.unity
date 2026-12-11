@@ -218,6 +218,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 14759124}
+  - component: {fileID: 14759125}
   m_Layer: 0
   m_Name: Fire_Source
   m_TagString: Untagged
@@ -246,6 +247,29 @@ Transform:
   - {fileID: 2074450636}
   m_Father: {fileID: 1569418583}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &14759125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14759123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e405f7968e45494580ed0121230b16c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireController
+  fireEffect: {fileID: 2041235919}
+  smokeEffect: {fileID: 483632798}
+  fireLight: {fileID: 306382507}
+  fireAudio: {fileID: 2074450637}
+  startIntensity: 0.3
+  growPerSecond: 0.01
+  baseHitPower: 0.15
+  flamesHitPower: 0.03
+  waterGrowPower: 0.05
+  maxEmission: 60
+  maxLightIntensity: 4
 --- !u!1 &16577682
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +496,7 @@ GameObject:
   - component: {fileID: 40193212}
   - component: {fileID: 40193211}
   - component: {fileID: 40193210}
+  - component: {fileID: 40193214}
   m_Layer: 0
   m_Name: Pin
   m_TagString: Untagged
@@ -541,7 +566,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2121363907}
+        m_TargetAssemblyTypeName: ExtinguisherPin, Assembly-CSharp
+        m_MethodName: Pull
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -648,6 +685,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40193208}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &40193214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40193208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 563bf5e10fce44431984b89d8bfd0279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtinguisherPin
+  extinguisher: {fileID: 1773920091}
 --- !u!1 &62393866
 GameObject:
   m_ObjectHideFlags: 0
@@ -840,6 +890,7 @@ GameObject:
   - component: {fileID: 105736217}
   - component: {fileID: 105736216}
   - component: {fileID: 105736215}
+  - component: {fileID: 105736218}
   m_Layer: 0
   m_Name: Extinguisher_Water
   m_TagString: Untagged
@@ -915,10 +966,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 105736218}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: OnGrabbed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 105736218}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -933,10 +1008,34 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 105736218}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StartSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 105736218}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
@@ -1048,6 +1147,24 @@ CapsuleCollider:
   m_Height: 0.63
   m_Direction: 1
   m_Center: {x: 0, y: 0.32, z: 0}
+--- !u!114 &105736218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105736213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4f53bcdaade74fe38bd91824eae3ed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Extinguisher
+  type: 0
+  nozzle: {fileID: 629832335}
+  sprayEffect: {fileID: 1938952278}
+  sprayAudio: {fileID: 871621369}
+  range: 4
+  sprayTime: 15
 --- !u!1 &127855552
 GameObject:
   m_ObjectHideFlags: 0
@@ -3836,6 +3953,82 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &209831902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 209831903}
+  - component: {fileID: 209831905}
+  - component: {fileID: 209831904}
+  m_Layer: 0
+  m_Name: TrainingSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &209831903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209831902}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1569418583}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &209831904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209831902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6091beeec15964836b7c8218950f1ad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainingUI
+  startPanel: {fileID: 1648213022}
+  instructionsPanel: {fileID: 172582201}
+  feedbackPanel: {fileID: 588949081}
+  reportPanel: {fileID: 1150004888}
+  stepText: {fileID: 1206520189}
+  instructionText: {fileID: 1214435900}
+  feedbackText: {fileID: 850896023}
+  reportText: {fileID: 1146033741}
+  uiAudio: {fileID: 851895458}
+  correctClip: {fileID: 8300000, guid: 1442369b170f34b0dac6fffb0861901e, type: 3}
+  wrongClip: {fileID: 8300000, guid: 5deddef2bf37a49b19b728d3e1023f9f, type: 3}
+  goodColor: {r: 0.4, g: 0.9, b: 0.5, a: 1}
+  badColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  hintColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+--- !u!114 &209831905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209831902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eb1bc98db2b54d8ca7b77ad306955f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainingManager
+  ui: {fileID: 209831904}
+  fire: {fileID: 14759125}
+  alarm: {fileID: 1807137352}
+  smokeWall: {fileID: 926015272}
+  hazardsToFind: 3
 --- !u!1 &218105584
 GameObject:
   m_ObjectHideFlags: 0
@@ -4800,6 +4993,7 @@ GameObject:
   - component: {fileID: 307383064}
   - component: {fileID: 307383066}
   - component: {fileID: 307383065}
+  - component: {fileID: 307383067}
   m_Layer: 0
   m_Name: Hazard_BlockedExit
   m_TagString: Hazard
@@ -4873,7 +5067,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 307383067}
+        m_TargetAssemblyTypeName: HazardSpot, Assembly-CSharp
+        m_MethodName: Found
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -4921,6 +5127,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.65, y: 1.25, z: 1.19}
   m_Center: {x: 0.29, y: 0.6, z: 0.33}
+--- !u!114 &307383067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307383063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7b4050ce43640f282daa2e3b6a5de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HazardSpot
+  hazardName: Blocked exit
+  explanation: Boxes in front of an exit slow down evacuation. Exits and corridors must always stay clear.
+  highlightRing: {fileID: 921510904}
 --- !u!1001 &314311970
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8688,7 +8909,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 495371858}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 209831905}
+        m_TargetAssemblyTypeName: TrainingManager, Assembly-CSharp
+        m_MethodName: StartTraining
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &495371858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8919,6 +9152,7 @@ GameObject:
   - component: {fileID: 515634122}
   - component: {fileID: 515634124}
   - component: {fileID: 515634123}
+  - component: {fileID: 515634125}
   m_Layer: 0
   m_Name: Hazard_PowerStrip
   m_TagString: Hazard
@@ -8996,7 +9230,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 515634125}
+        m_TargetAssemblyTypeName: HazardSpot, Assembly-CSharp
+        m_MethodName: Found
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -9044,6 +9290,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 0.2, z: 0.4}
   m_Center: {x: 0, y: 0.08, z: 0}
+--- !u!114 &515634125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515634121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7b4050ce43640f282daa2e3b6a5de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HazardSpot
+  hazardName: Overloaded power strip
+  explanation: Too many plugs can overheat and start an electrical fire. Use one plug per socket and never chain power strips.
+  highlightRing: {fileID: 921510904}
 --- !u!1 &516897726
 GameObject:
   m_ObjectHideFlags: 0
@@ -10440,6 +10701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 722601660}
   - component: {fileID: 722601661}
+  - component: {fileID: 722601662}
   m_Layer: 0
   m_Name: AssemblyPoint
   m_TagString: Untagged
@@ -10485,6 +10747,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2.5, z: 2}
   m_Center: {x: 0, y: 1.25, z: 0}
+--- !u!114 &722601662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722601659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de83c6e2f79fa426aa18b4df4ca24c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneCheck
+  zone: 0
 --- !u!1 &727633494
 GameObject:
   m_ObjectHideFlags: 0
@@ -11534,6 +11809,7 @@ GameObject:
   - component: {fileID: 818460395}
   - component: {fileID: 818460397}
   - component: {fileID: 818460396}
+  - component: {fileID: 818460398}
   m_Layer: 0
   m_Name: Hazard_Kettle
   m_TagString: Hazard
@@ -11617,7 +11893,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 818460398}
+        m_TargetAssemblyTypeName: HazardSpot, Assembly-CSharp
+        m_MethodName: Found
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -11665,6 +11953,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 0.3, z: 0.45}
   m_Center: {x: 2.53, y: 0.15, z: 0}
+--- !u!114 &818460398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818460394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7b4050ce43640f282daa2e3b6a5de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HazardSpot
+  hazardName: Kettle near paper
+  explanation: Kettles give off heat and steam and use a lot of power. Keep them away from paper and water away from sockets, and do not leave them unattended.
+  highlightRing: {fileID: 921510904}
 --- !u!1001 &827439165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12150,6 +12453,7 @@ GameObject:
   m_Component:
   - component: {fileID: 857443379}
   - component: {fileID: 857443380}
+  - component: {fileID: 857443381}
   m_Layer: 0
   m_Name: BlockedRoute
   m_TagString: Untagged
@@ -12193,6 +12497,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2.5, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &857443381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857443378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de83c6e2f79fa426aa18b4df4ca24c64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneCheck
+  zone: 1
 --- !u!1 &871621367
 GameObject:
   m_ObjectHideFlags: 0
@@ -16576,6 +16893,7 @@ GameObject:
   - component: {fileID: 1202543018}
   - component: {fileID: 1202543017}
   - component: {fileID: 1202543016}
+  - component: {fileID: 1202543019}
   m_Layer: 0
   m_Name: Extinguisher_CO2
   m_TagString: Untagged
@@ -16651,10 +16969,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1202543019}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: OnGrabbed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1202543019}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -16669,10 +17011,34 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1202543019}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StartSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1202543019}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
@@ -16784,6 +17150,24 @@ CapsuleCollider:
   m_Height: 0.63
   m_Direction: 1
   m_Center: {x: 0, y: 0.32, z: 0}
+--- !u!114 &1202543019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202543014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4f53bcdaade74fe38bd91824eae3ed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Extinguisher
+  type: 1
+  nozzle: {fileID: 629832335}
+  sprayEffect: {fileID: 1938952278}
+  sprayAudio: {fileID: 871621369}
+  range: 4
+  sprayTime: 15
 --- !u!1001 &1203835515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22173,7 +22557,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1543344167}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 209831905}
+        m_TargetAssemblyTypeName: TrainingManager, Assembly-CSharp
+        m_MethodName: Restart
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1543344167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22394,6 +22790,7 @@ Transform:
   - {fileID: 259094120}
   - {fileID: 1807137349}
   - {fileID: 2107867227}
+  - {fileID: 209831903}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1569674950
@@ -23811,6 +24208,7 @@ GameObject:
   - component: {fileID: 1773920090}
   - component: {fileID: 1773920089}
   - component: {fileID: 1773920088}
+  - component: {fileID: 1773920091}
   m_Layer: 0
   m_Name: Extinguisher_Powder
   m_TagString: Untagged
@@ -23886,10 +24284,34 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1773920091}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: OnGrabbed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1773920091}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -23904,10 +24326,34 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1773920091}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StartSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1773920091}
+        m_TargetAssemblyTypeName: Extinguisher, Assembly-CSharp
+        m_MethodName: StopSpray
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
@@ -24019,6 +24465,24 @@ CapsuleCollider:
   m_Height: 0.63
   m_Direction: 1
   m_Center: {x: 0, y: 0.32, z: 0}
+--- !u!114 &1773920091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773920086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4f53bcdaade74fe38bd91824eae3ed6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Extinguisher
+  type: 2
+  nozzle: {fileID: 629832335}
+  sprayEffect: {fileID: 1938952278}
+  sprayAudio: {fileID: 871621369}
+  range: 4
+  sprayTime: 15
 --- !u!1001 &1785551031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24339,6 +24803,7 @@ GameObject:
   - component: {fileID: 1807137349}
   - component: {fileID: 1807137351}
   - component: {fileID: 1807137350}
+  - component: {fileID: 1807137352}
   m_Layer: 0
   m_Name: FireAlarm_CallPoint
   m_TagString: Untagged
@@ -24415,7 +24880,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1807137352}
+        m_TargetAssemblyTypeName: FireAlarmCallPoint, Assembly-CSharp
+        m_MethodName: Press
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -24463,6 +24940,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.25, z: 0.25}
   m_Center: {x: -0.02, y: 0, z: 0}
+--- !u!114 &1807137352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807137348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38c9ee88424d440b6a1cbcebd767fc9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireAlarmCallPoint
+  alarmAudio: {fileID: 750453306}
+  alarmLights:
+  - {fileID: 667434215}
+  - {fileID: 1265247957}
+  flashSpeed: 2
 --- !u!1001 &1818091134
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24975,6 +25469,7 @@ GameObject:
   - component: {fileID: 1936598745}
   - component: {fileID: 1936598744}
   - component: {fileID: 1936598743}
+  - component: {fileID: 1936598747}
   m_Layer: 0
   m_Name: Pin
   m_TagString: Untagged
@@ -25044,7 +25539,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2121363907}
+        m_TargetAssemblyTypeName: ExtinguisherPin, Assembly-CSharp
+        m_MethodName: Pull
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -25151,6 +25658,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936598741}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1936598747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936598741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 563bf5e10fce44431984b89d8bfd0279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtinguisherPin
+  extinguisher: {fileID: 105736218}
 --- !u!1 &1938952275
 GameObject:
   m_ObjectHideFlags: 0
@@ -30687,6 +31207,7 @@ GameObject:
   - component: {fileID: 2121363904}
   - component: {fileID: 2121363903}
   - component: {fileID: 2121363906}
+  - component: {fileID: 2121363907}
   m_Layer: 0
   m_Name: Pin
   m_TagString: Untagged
@@ -30836,7 +31357,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2121363907}
+        m_TargetAssemblyTypeName: ExtinguisherPin, Assembly-CSharp
+        m_MethodName: Pull
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_SelectExited:
     m_PersistentCalls:
       m_Calls: []
@@ -30863,6 +31396,19 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
+--- !u!114 &2121363907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2121363901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 563bf5e10fce44431984b89d8bfd0279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtinguisherPin
+  extinguisher: {fileID: 1202543019}
 --- !u!1 &2126976429
 GameObject:
   m_ObjectHideFlags: 0
