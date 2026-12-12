@@ -20,6 +20,7 @@ public class Extinguisher : MonoBehaviour
     // XR Grab Interactable > Select Entered
     public void OnGrabbed()
     {
+        GetComponent<Rigidbody>().constraints = RigidbodyConstraints.None; // real physics after the first grab
         TrainingManager.Instance.ExtinguisherPicked(type);
     }
 
@@ -40,9 +41,12 @@ public class Extinguisher : MonoBehaviour
             tm.ShowHint("Raise the alarm first! Press the red FIRE ALARM button.");
             return;
         }
-        if (!PinPulled)
+                if (!PinPulled)
         {
-            tm.ShowHint("Pull the pin first: point your other hand at the pin and press Grip.");
+            PullPin();
+            var pin = transform.Find("Pin");
+            if (pin != null) pin.gameObject.SetActive(false);
+            tm.ShowHint("Pin pulled! Squeeze the Trigger again to spray at the base of the fire.");
             return;
         }
         if (timeLeft <= 0f)

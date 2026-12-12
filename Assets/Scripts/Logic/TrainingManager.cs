@@ -167,8 +167,7 @@ public class TrainingManager : MonoBehaviour
                 ui.ShowStep("Step 3 of 5: Choose", "The fire is small and Exit A is behind you. Grab the right extinguisher for an electrical fire.");
                 break;
             case TrainingStep.Extinguish:
-                ui.ShowStep("Step 4 of 5: PASS", "Pull the pin (point your other hand at it and press Grip). Aim at the base. Squeeze the Trigger. Sweep side to side.");
-                break;
+ui.ShowStep("Step 4 of 5: PASS", "Squeeze the Trigger once to pull the pin. Aim at the base. Squeeze the Trigger again to spray. Sweep side to side.");                break;
             case TrainingStep.Evacuate:
                 if (smokeWall) smokeWall.Play();
                 ui.ShowStep("Step 5 of 5: Evacuate", "Leave by the nearest safe exit and go to the ASSEMBLY POINT. Stay low under smoke. Do not use elevators.");
