@@ -51,7 +51,7 @@ public class Extinguisher : MonoBehaviour
         }
         if (timeLeft <= 0f)
         {
-            tm.ShowHint("This extinguisher is empty.");
+            tm.ShowHint("Empty! If the fire is still small, grab another suitable extinguisher. If not, evacuate now.");
             return;
         }
         // Already in the hand when the alarm was raised: count it as chosen now.
@@ -70,6 +70,20 @@ public class Extinguisher : MonoBehaviour
         if (sprayAudio != null) sprayAudio.Stop();
     }
 
+        // XR Grab Interactable > Select Exited: after letting go, use real physics
+    public void OnReleased()
+    {
+        StartCoroutine(UsePhysicsNextFrame());
+    }
+
+    System.Collections.IEnumerator UsePhysicsNextFrame()
+    {
+        yield return null; // wait one frame, after the toolkit restores the Rigidbody
+        var rb = GetComponent<Rigidbody>();
+        rb.isKinematic = false;
+        rb.useGravity = true;
+    }
+
     void Update()
     {
         if (!spraying) return;
@@ -77,7 +91,7 @@ public class Extinguisher : MonoBehaviour
         if (timeLeft <= 0f)
         {
             StopSpray();
-            TrainingManager.Instance.ShowHint("This extinguisher is empty.");
+            TrainingManager.Instance.ShowHint("Empty! If the fire is still small, grab another suitable extinguisher. If not, evacuate now.");
             return;
         }
 
