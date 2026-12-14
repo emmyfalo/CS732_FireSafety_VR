@@ -47,7 +47,8 @@ public class TrainingManager : MonoBehaviour
         if (foundHazards.Count >= hazardsToFind)
         {
             Complete(TrainingStep.Inspection, $"Found {foundHazards.Count} of {hazardsToFind} hazards");
-            GoTo(TrainingStep.RaiseAlarm);
+            // Give the trainee a few seconds to read the last hazard explanation before the fire starts.
+            StartCoroutine(StartFireAfter(4f));
         }
         else
         {
@@ -104,6 +105,15 @@ public class TrainingManager : MonoBehaviour
         GoTo(TrainingStep.Evacuate);
     }
 
+    // All the right extinguishers are used up and the fire is still burning: stop and leave.
+    public void OutOfExtinguishers()
+    {
+        if (CurrentStep >= TrainingStep.Evacuate) return;
+        Complete(CurrentStep, "Extinguishers empty, fire still burning, evacuated");
+        ui.ShowFeedback(false, "The extinguishers are empty and the fire is still burning. Stop fighting it and evacuate now!");
+        GoTo(TrainingStep.Evacuate);
+    }
+
     public void FireTooBig()
     {
         if (CurrentStep >= TrainingStep.Evacuate) return;
@@ -150,6 +160,12 @@ public class TrainingManager : MonoBehaviour
     }
 
     // ---------- Inside the manager ----------
+    System.Collections.IEnumerator StartFireAfter(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        if (CurrentStep == TrainingStep.Inspection) GoTo(TrainingStep.RaiseAlarm);
+    }
+
     void GoTo(TrainingStep step)
     {
         CurrentStep = step;
@@ -161,7 +177,7 @@ public class TrainingManager : MonoBehaviour
                 break;
             case TrainingStep.RaiseAlarm:
                 fire.Ignite();
-                ui.ShowStep("Step 2 of 5: Raise the alarm", "Fire! The charger on Desk 2 is burning. Point at the red FIRE ALARM button near Exit A and press Grip.");
+                ui.ShowStep("Step 2 of 5: Raise the alarm", "Fire! The kettle overheated and the papers piled next to it caught fire. Point at the red FIRE ALARM button near Exit A and press Grip.");
                 break;
             case TrainingStep.ChooseExtinguisher:
                 ui.ShowStep("Step 3 of 5: Choose", "The fire is small and Exit A is behind you. Grab the right extinguisher for an electrical fire.");

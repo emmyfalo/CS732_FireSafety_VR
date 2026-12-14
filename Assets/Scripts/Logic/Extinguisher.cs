@@ -12,6 +12,7 @@ public class Extinguisher : MonoBehaviour
     public float sprayTime = 15f;      // seconds before it is empty
 
     public bool PinPulled { get; private set; }
+    public bool IsEmpty => timeLeft <= 0f;
     bool spraying;
     float timeLeft;
 

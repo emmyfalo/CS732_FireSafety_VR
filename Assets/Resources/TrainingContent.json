@@ -1,0 +1,179 @@
+{
+  "title": "Office Fire Safety",
+  "sources": [
+    "Saudi Civil Defense public guidance (to be checked)",
+    "NFPA 10: Standard for Portable Fire Extinguishers",
+    "OSHA 29 CFR 1910.157: Portable fire extinguishers"
+  ],
+  "manual": "OFFICE FIRE SAFETY MANUAL (training version). 1. Prevention: keep exits and corridors clear. Do not overload power strips or chain them together. Keep paper and cloth at least 1 m from heaters. Keep kettles away from paper, keep water away from sockets, and do not leave them unattended. Know where the fire alarm, extinguishers, exits, and assembly point are. 2. When you see a fire: raise the alarm first by pressing the fire alarm call point, then call Civil Defense on 998. 3. Fight the fire only if ALL of these are true: the alarm has been raised, the fire is small (not bigger than a waste bin), you have the right extinguisher, and a clear exit is behind you. If any is false, evacuate. 4. Extinguishers. Water: only for paper, wood, and cloth; never on electrical fires or burning liquids, because water conducts electricity and spreads liquid fires. CO2: for electrical equipment and flammable liquids; leaves no residue, so it is best for computers; do not hold the horn because it gets very cold. Dry powder (ABC): works on most fires including electrical; leaves powder that reduces visibility and damages electronics. 5. PASS: Pull the pin. Aim low at the base of the fire. Squeeze the handle. Sweep side to side. Stand about 2 to 3 m away. If the fire does not get smaller within a few seconds, or the extinguisher is empty, leave. 6. Electrical fires: if it is safe, switch off the power at the source. 7. Evacuation: use the nearest safe exit; if smoke blocks an exit, use another one. Stay low under smoke. Close doors behind you. Do not use elevators. Go to the assembly point and report to the fire warden. Do not go back inside until you are told it is safe. 8. Fire alarm: never turn off or silence a fire alarm during a fire, even if the fire looks out. The alarm warns everyone to leave. Only the fire service or building management resets it, after they check the building is safe. If it was a false alarm, tell the fire warden; do not reset it yourself. 9. THIS TRAINING ROOM: a small office (about 8 m by 6 m) with desks, a laptop, and a kettle on a desk with a pile of papers and its power cable right next to it. An overloaded power strip is under a desk. There are two exits: Exit A (the safe exit, with a green EXIT sign) and Exit B, which is blocked by boxes and becomes unsafe during the fire (its sign turns red: DO NOT USE). The red FIRE ALARM button is on the wall near Exit A. The extinguisher station on the wall has three extinguishers: WATER, CO2, and DRY POWDER. The AI instructor panel (this panel) is on the wall; you can tap a question or type your own. The ASSEMBLY POINT is outside: follow the green EXIT signs through Exit A. 10. The fire in this drill: the kettle overheated and the papers piled next to it caught fire. Because the kettle and its cable are electrical, use CO2 (best) or dry powder, never water. During evacuation, smoke fills the room from the ceiling down, so stay low and leave quickly through Exit A. 11. CONTROLS (how to use this VR app): To move: push the LEFT thumbstick to walk. To teleport: push the RIGHT thumbstick forward, aim the arc at the floor, and let go. Flick the right thumbstick left or right to turn. You can also take real steps in your play area. Point at things with the controller ray. Press GRIP to grab an extinguisher, mark a hazard, or press the alarm. While holding an extinguisher, press the TRIGGER once to pull the pin, then hold it to spray.",
+  "suggestedQuestions": [
+    "Which extinguisher is best for an electrical fire?",
+    "How do I use the extinguisher?",
+    "When should I not fight a fire?",
+    "Why can't I use water on electrical fires?",
+    "What do I do after I leave the building?",
+    "What should I do now?"
+  ],
+  "faq": [
+    {
+      "keywords": [
+        "walk",
+        "move",
+        "teleport",
+        "thumbstick",
+        "joystick",
+        "get around"
+      ],
+      "answer": "To move: push the LEFT thumbstick to walk. To teleport: push the RIGHT thumbstick forward, aim the arc at the floor, and let go. Flick the right thumbstick left or right to turn. You can also take real steps in your play area."
+    },
+    {
+      "keywords": [
+        "grab",
+        "pick up",
+        "which button",
+        "what button",
+        "controller",
+        "trigger",
+        "grip"
+      ],
+      "answer": "Point at things with the controller ray. Press GRIP to grab an extinguisher, mark a hazard, or press the alarm. While holding an extinguisher, press the TRIGGER once to pull the pin, then hold it to spray."
+    },
+    {
+      "keywords": [
+        "turn off",
+        "turn the alarm off",
+        "switch off the alarm",
+        "stop the alarm",
+        "silence",
+        "reset",
+        "alarm off"
+      ],
+      "answer": "Never turn off the fire alarm during a fire, even if the fire looks out. It warns everyone to leave. Only the fire service or building management resets it after checking the building is safe."
+    },
+    {
+      "keywords": [
+        "where is",
+        "where are",
+        "where's",
+        "which exit",
+        "room"
+      ],
+      "answer": "The red FIRE ALARM button is near Exit A, the extinguishers (Water, CO2, Powder) are on the wall station, and the safe exit is Exit A with the green sign. Exit B is blocked. The assembly point is outside through Exit A."
+    },
+    {
+      "keywords": [
+        "electrical",
+        "electric",
+        "laptop",
+        "computer",
+        "charger",
+        "plug"
+      ],
+      "answer": "For an electrical fire use a CO2 extinguisher. Dry powder also works but leaves powder. Never use water."
+    },
+    {
+      "keywords": [
+        "pass",
+        "how do i use",
+        "spray"
+      ],
+      "answer": "Pull the pin (squeeze the Trigger once), aim low at the base of the fire, squeeze the handle to spray, and sweep side to side. Remember it as PASS: Pull, Aim, Squeeze, Sweep."
+    },
+    {
+      "keywords": [
+        "water",
+        "use water",
+        "water on"
+      ],
+      "answer": "Never use water on electrical fires: water conducts electricity and can shock you. Water is only for paper, wood, and cloth, and it spreads burning liquids."
+    },
+    {
+      "keywords": [
+        "co2",
+        "carbon"
+      ],
+      "answer": "CO2 is for electrical and flammable liquid fires. It leaves no residue. Do not hold the horn, it gets very cold."
+    },
+    {
+      "keywords": [
+        "powder",
+        "abc",
+        "dry"
+      ],
+      "answer": "Dry powder works on most fires, including electrical, but it leaves powder, lowers visibility, and damages electronics."
+    },
+    {
+      "keywords": [
+        "not fight",
+        "too big",
+        "should i fight",
+        "run"
+      ],
+      "answer": "Only fight a fire if the alarm is raised, the fire is small, you have the right extinguisher, and a clear exit is behind you. Otherwise evacuate."
+    },
+    {
+      "keywords": [
+        "smoke",
+        "crawl",
+        "low"
+      ],
+      "answer": "Stay low under smoke, where the air is cleaner, and use an exit that is not blocked by smoke."
+    },
+    {
+      "keywords": [
+        "elevator",
+        "lift"
+      ],
+      "answer": "Never use elevators during a fire. Use the stairs and the exits."
+    },
+    {
+      "keywords": [
+        "after",
+        "assembly",
+        "outside",
+        "leave the building"
+      ],
+      "answer": "Go to the assembly point, report to the fire warden, and do not go back inside until you are told it is safe."
+    },
+    {
+      "keywords": [
+        "call",
+        "number",
+        "phone",
+        "998",
+        "alarm"
+      ],
+      "answer": "Raise the alarm first, then call Civil Defense on 998."
+    },
+    {
+      "keywords": [
+        "aim",
+        "base",
+        "where"
+      ],
+      "answer": "Aim low at the base of the fire, not at the flames, and sweep side to side."
+    }
+  ],
+  "hints": [
+    {
+      "step": "Inspection",
+      "text": "Check under the desks, near the kettle, and in front of the exits."
+    },
+    {
+      "step": "RaiseAlarm",
+      "text": "The red FIRE ALARM button is on the wall near Exit A."
+    },
+    {
+      "step": "ChooseExtinguisher",
+      "text": "This is an electrical fire. Read the labels: which one is safe for electricity?"
+    },
+    {
+      "step": "Extinguish",
+      "text": "Squeeze the Trigger once to pull the pin, then aim at the bottom of the fire and sweep. If it runs out and the fire is still small, grab another suitable extinguisher; if not, evacuate."
+    },
+    {
+      "step": "Evacuate",
+      "text": "Follow the green EXIT signs to Exit A and walk to the ASSEMBLY POINT."
+    }
+  ]
+}
