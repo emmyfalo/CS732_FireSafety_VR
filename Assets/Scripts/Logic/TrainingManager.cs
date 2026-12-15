@@ -25,12 +25,21 @@ public class TrainingManager : MonoBehaviour
     readonly List<string> mistakes = new List<string>();
     readonly Dictionary<TrainingStep, string> results = new Dictionary<TrainingStep, string>();
     float trainingStartTime;
+    float trainingEndTime = -1f;
+    bool finishing;
+
+    // Read by TrainingRecords (the run's record) and the report.
+    public IReadOnlyList<string> Mistakes => mistakes;
+    public int AIQuestions => aiQuestions;
+    public int Score => Mathf.Max(0, 100 - 10 * mistakes.Count);   // 100, minus 10 for every mistake
+    public bool AtAssembly => finishing;   // reached the assembly point (the after-quiz may be open)
+    public float TotalSeconds => (trainingEndTime > 0f ? trainingEndTime : Time.time) - trainingStartTime;
     int aiQuestions;
     bool alarmRaised;
     string extinguisherUsed = "none";
 
     void Awake() { Instance = this; }
-    void Start() { ui.ShowStart(); }
+    void Start() { ui.ShowStart(); VoiceGuide.Say(1); }
 
     // ---------- Called by buttons and objects ----------
     public void StartTraining()
@@ -47,6 +56,7 @@ public class TrainingManager : MonoBehaviour
         if (foundHazards.Count >= hazardsToFind)
         {
             Complete(TrainingStep.Inspection, $"Found {foundHazards.Count} of {hazardsToFind} hazards");
+            ui.ShowStep("Step 1 of 5: Inspection", $"Well done! You found all {hazardsToFind} hazards.");
             // Give the trainee a few seconds to read the last hazard explanation before the fire starts.
             StartCoroutine(StartFireAfter(4f));
         }
@@ -77,19 +87,11 @@ public class TrainingManager : MonoBehaviour
         if (CurrentStep != TrainingStep.ChooseExtinguisher && CurrentStep != TrainingStep.Extinguish) return;
 
         extinguisherUsed = type.ToString();
-        switch (type)
-        {
-            case ExtinguisherType.CO2:
-                ui.ShowFeedback(true, "Correct. CO2 is the best choice for electrical fires and leaves no residue. Do not hold the horn, it gets very cold.");
-                break;
-            case ExtinguisherType.DryPowder:
-                ui.ShowFeedback(true, "This works on electrical fires, but the powder makes it hard to see and damages computers. CO2 is better here.");
-                break;
-            case ExtinguisherType.Water:
-                RecordMistake("Picked water for an electrical fire");
-                ui.ShowFeedback(false, "Wrong! Water conducts electricity. Never use water on an electrical fire. Put it down and pick another one.");
-                break;
-        }
+        // The right choice depends on this run's fire type (DrillScenario).
+        var verdict = DrillScenario.Rate(type);
+        bool good = verdict == AgentVerdict.Best || verdict == AgentVerdict.Ok;
+        if (!good) RecordMistake(DrillScenario.PickMistake(type));
+        ui.ShowFeedback(good, DrillScenario.PickMessage(type));
         if (CurrentStep == TrainingStep.ChooseExtinguisher)
         {
             Complete(TrainingStep.ChooseExtinguisher, "Picked " + type);
@@ -126,15 +128,21 @@ public class TrainingManager : MonoBehaviour
     public void BlockedRouteEntered()
     {
         if (CurrentStep != TrainingStep.Evacuate) return;
-        RecordMistake("Went toward Exit B through the smoke");
-        ui.ShowFeedback(false, "Smoke is blocking this exit. Stay low and use Exit A.");
+        RecordMistake("Went toward the blocked Exit B");
+        ui.ShowFeedback(false, "Boxes are blocking this exit. Use Exit A and stay low.");
     }
 
     public void ReachedAssembly()
     {
-        if (CurrentStep != TrainingStep.Evacuate) return;
+        if (CurrentStep != TrainingStep.Evacuate || finishing) return;
+        finishing = true;
         Complete(TrainingStep.Evacuate, "Reached the assembly point");
-        GoTo(TrainingStep.Report);
+        trainingEndTime = Time.time;   // the after-training quiz does not count as drill time
+        // Clear the evacuation boxes so only the quiz is on screen.
+        if (ui.instructionsPanel != null) ui.instructionsPanel.SetActive(false);
+        if (ui.feedbackPanel != null) ui.feedbackPanel.SetActive(false);
+        // The short quiz after the drill (TrainingQuiz), then the report.
+        if (!TrainingQuiz.RunPost(() => GoTo(TrainingStep.Report))) GoTo(TrainingStep.Report);
     }
 
     public void RecordMistake(string mistake)
@@ -142,14 +150,16 @@ public class TrainingManager : MonoBehaviour
         if (!mistakes.Contains(mistake)) mistakes.Add(mistake);
     }
 
-    public void ShowHint(string text) { ui.ShowHint(text); }
+    public void ShowHint(string text, bool queueVoice = false) { if (!finishing) ui.ShowHint(text, queueVoice); }
 
     public void AIQuestionAsked() { aiQuestions++; }
 
     // Suzan's AI uses this to know where the trainee is.
     public string GetProgressSummary()
     {
-        return $"Current step: {CurrentStep}. Hazards found: {foundHazards.Count} of {hazardsToFind}. " +
+        bool fireStarted = CurrentStep != TrainingStep.Welcome && CurrentStep != TrainingStep.Inspection;
+        string fire = fireStarted ? $"The fire started at: {DrillScenario.AIDescription}." : "There is no fire yet: the trainee is still looking for hazards (do not mention a fire or an extinguisher choice).";
+        return $"Current step: {CurrentStep}. {fire} Hazards found: {foundHazards.Count} of {hazardsToFind}. " +
                $"Alarm raised: {(alarmRaised ? "yes" : "no")}. Extinguisher picked: {extinguisherUsed}. " +
                $"Mistakes so far: {(mistakes.Count == 0 ? "none" : string.Join("; ", mistakes))}.";
     }
@@ -174,23 +184,34 @@ public class TrainingManager : MonoBehaviour
         {
             case TrainingStep.Inspection:
                 ui.ShowStep("Step 1 of 5: Inspection", InspectionText());
+                VoiceGuide.Say(2, true);
                 break;
             case TrainingStep.RaiseAlarm:
                 fire.Ignite();
-                ui.ShowStep("Step 2 of 5: Raise the alarm", "Fire! The kettle overheated and the papers piled next to it caught fire. Point at the red FIRE ALARM button near Exit A and press Grip.");
+                string fireText = DrillScenario.FireStartText + " Point at the red FIRE ALARM button near Exit A and press Grip.";
+                ui.ShowStep("Step 2 of 5: Raise the alarm", fireText);
+                ui.ShowFireAlert("Raise the alarm first! Press the red FIRE ALARM button.");   // replaces the last hazard tip (e.g. the kettle one) with a red FIRE! box
+                // The fire cuts off whatever Salem was saying, and he says what caught fire and what to do.
+                if (!VoiceGuide.SayLine(fireText, true, true, protect: true)) { VoiceGuide.Say(3, true); }
                 break;
             case TrainingStep.ChooseExtinguisher:
-                ui.ShowStep("Step 3 of 5: Choose", "The fire is small and Exit A is behind you. Grab the right extinguisher for an electrical fire.");
+                ui.ShowStep("Step 3 of 5: Choose", DrillScenario.ChooseText);
+                if (DrillScenario.Kind == FireKind.Electrical) VoiceGuide.Say(5);   // the recorded line says "electrical fire"
+                else VoiceGuide.SayLine(DrillScenario.ChooseText, false);
                 break;
             case TrainingStep.Extinguish:
-ui.ShowStep("Step 4 of 5: PASS", "Squeeze the Trigger once to pull the pin. Aim at the base. Squeeze the Trigger again to spray. Sweep side to side.");                break;
+                ui.ShowStep("Step 4 of 5: PASS", "Squeeze the Trigger once to pull the pin. Aim at the base. Squeeze the Trigger again to spray. Sweep side to side.");
+                VoiceGuide.Say(6);
+                break;
             case TrainingStep.Evacuate:
-                if (smokeWall) smokeWall.Play();
-                ui.ShowStep("Step 5 of 5: Evacuate", "Leave by the nearest safe exit and go to the ASSEMBLY POINT. Stay low under smoke. Do not use elevators.");
+                ui.ShowStep("Step 5 of 5: Evacuate", "Leave by the nearest safe exit and go to the ASSEMBLY POINT. Stay low under smoke. If it is safe, help others get out too, but never put yourself in danger.");
+                VoiceGuide.Say(11);
                 break;
             case TrainingStep.Report:
                 if (alarm) alarm.StopAlarm();
+                VoiceGuide.Say(13, true);
                 ui.ShowReport(BuildReport());
+                TrainingRecords.Save();   // on the headset and on the trainer's laptop
                 break;
         }
     }
@@ -207,18 +228,26 @@ ui.ShowStep("Step 4 of 5: PASS", "Squeeze the Trigger once to pull the pin. Aim 
 
     string BuildReport()
     {
-        float total = Time.time - trainingStartTime;
+        float total = TotalSeconds;
+        if (Coworker.Present && !Coworker.Warned) RecordMistake(Coworker.MissedMistake);
         var sb = new StringBuilder();
         sb.AppendLine("<b>Training report</b>");
         sb.AppendLine($"Total time: {(int)(total / 60)} min {(int)(total % 60)} s");
+        sb.AppendLine($"Score: {Score}/100");
         AddLine(sb, "1. Inspection", TrainingStep.Inspection);
         AddLine(sb, "2. Alarm", TrainingStep.RaiseAlarm);
         AddLine(sb, "3. Extinguisher choice", TrainingStep.ChooseExtinguisher);
         AddLine(sb, "4. Fire", TrainingStep.Extinguish);
         AddLine(sb, "5. Evacuation", TrainingStep.Evacuate);
+        if (Coworker.Present) sb.AppendLine("6. Coworker: " + Coworker.ReportResult);
         sb.AppendLine($"Mistakes: {mistakes.Count}");
         foreach (string m in mistakes) sb.AppendLine("- " + m);
         sb.AppendLine($"Questions asked to the AI instructor: {aiQuestions}");
+        if (TrainingQuiz.PreScore >= 0 && TrainingQuiz.PostScore >= 0)
+        {
+            sb.AppendLine($"Quiz: before {TrainingQuiz.PreScore}/{TrainingQuiz.Count}, after {TrainingQuiz.PostScore}/{TrainingQuiz.Count}");
+            sb.AppendLine($"Confidence: before {TrainingQuiz.PreConfidence}/5, after {TrainingQuiz.PostConfidence}/5");
+        }
         sb.AppendLine();
         sb.AppendLine("<i>This is a training aid. It does not replace certified fire safety training.</i>");
         return sb.ToString();

@@ -9,6 +9,6 @@ public class ExtinguisherPin : MonoBehaviour
     {
         if (extinguisher.PinPulled) return;
         extinguisher.PullPin();
-        gameObject.SetActive(false); // the pin disappears
+        Extinguisher.DropPin(gameObject); // the pin falls to the floor
     }
 }

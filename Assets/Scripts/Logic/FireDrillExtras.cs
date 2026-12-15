@@ -52,6 +52,11 @@ public class FireDrillExtras : MonoBehaviour
     float currentDensity;
     float lastDanger;
     bool exitBWarned = true;
+    // Outside the building during the evacuation: no instruction panel, no smoke warnings, Salem quiet.
+    // One short message points to the assembly point. Back inside, everything comes back.
+    public const string OutsideMessage = "You are out of the building. Now walk to the ASSEMBLY POINT (the green circle).";
+    bool wasOutside;
+    float outsideMsgUntil = -1f;
     float lastExitBNear = -100f;
     Vector3? exitBPos;
     float standingHead;
@@ -216,6 +221,7 @@ public class FireDrillExtras : MonoBehaviour
     void BurnPapers()
     {
         if (papers == null || fireCtrl == null) return;
+        if (RealismPlus.FireAtPowerStrip || DrillScenario.Kind != FireKind.Electrical) return;   // this run the fire is not by the papers
         var tm = TrainingManager.Instance;
         if (tm == null || tm.CurrentStep == TrainingStep.Welcome || tm.CurrentStep == TrainingStep.Inspection) return;
 
@@ -489,7 +495,7 @@ public class FireDrillExtras : MonoBehaviour
         if (tm.CurrentStep != TrainingStep.Extinguish && tm.CurrentStep != TrainingStep.ChooseExtinguisher) { allEmptySince = -1f; return; }
         bool allEmpty = true;
         foreach (var e in exts)
-            if (e != null && e.type != ExtinguisherType.Water && !e.IsEmpty) { allEmpty = false; break; }
+            if (e != null && DrillScenario.IsSuitable(e.type) && !e.IsEmpty) { allEmpty = false; break; }
         if (!allEmpty || fireCtrl.Intensity <= 0f) { allEmptySince = -1f; return; }
         if (allEmptySince < 0f) allEmptySince = Time.time;
         else if (Time.time - allEmptySince > 3f) { allEmptySince = -1f; tm.OutOfExtinguishers(); }
@@ -800,6 +806,11 @@ public class FireDrillExtras : MonoBehaviour
                 var kettle = GameObject.Find("Hazard_Kettle");
                 if (kettle != null)
                     foreach (var c in kettle.GetComponents<Collider>()) c.enabled = false;
+                    // Smoke starts collecting under the ceiling as soon as the fire starts (light haze at first).
+                    StartRoomSmoke();
+                    RenderSettings.fog = true;
+                    currentDensity = 0.06f;
+                    RenderSettings.fogDensity = currentDensity;
             }
             if (lastStep == TrainingStep.Evacuate)
             {
@@ -808,6 +819,8 @@ public class FireDrillExtras : MonoBehaviour
                 praisedLow = false;
                 RenderSettings.fog = true;
                 exitBWarned = false;
+                wasOutside = false;
+                outsideMsgUntil = -1f;
                 StartRoomSmoke();
             }
             else if (lastStep == TrainingStep.Report)
@@ -818,6 +831,7 @@ public class FireDrillExtras : MonoBehaviour
         }
 
         if (tm.CurrentStep != TrainingStep.Evacuate || evacuateStart < 0f) return;
+        if (tm.AtAssembly) { RenderSettings.fogDensity = 0f; return; }   // safe at the assembly point (the quiz is open): no more smoke warnings
         float t = Time.time - evacuateStart;
 
         // Smoke grows over time inside the room, is thinner near the floor, and almost gone outside.
@@ -856,11 +870,37 @@ public class FireDrillExtras : MonoBehaviour
         currentDensity = Mathf.MoveTowards(currentDensity, target, 0.2f * Time.deltaTime);
         RenderSettings.fogDensity = currentDensity;
 
+        // Outside (past Exit A, same line as the daylight in EmergencyLighting) or back inside?
+        bool outside = head != null && head.position.x > 4.3f;
+        if (outside != wasOutside)
+        {
+            wasOutside = outside;
+            if (tm.ui.instructionsPanel != null) tm.ui.instructionsPanel.SetActive(!outside);
+            if (outside)
+            {
+                VoiceGuide.StopAll();                       // no more smoke warnings in the ear
+                tm.ui.ShowFeedback(true, OutsideMessage);   // the green box; it hides itself after a few seconds
+                VoiceGuide.SayLine(OutsideMessage, true);
+                outsideMsgUntil = Time.time + 7f;
+            }
+            else
+            {
+                outsideMsgUntil = -1f;
+                if (tm.ui.feedbackPanel != null) tm.ui.feedbackPanel.SetActive(false);
+            }
+        }
+        if (outsideMsgUntil > 0f && Time.time > outsideMsgUntil)
+        {
+            outsideMsgUntil = -1f;
+            if (outside && tm.ui.feedbackPanel != null) tm.ui.feedbackPanel.SetActive(false);
+        }
+        if (outside) return;   // safe from the smoke: the warnings below wait until the trainee goes back in
+
         // After 4 s (so the "fire is out" message can be read first): Exit B warning.
         if (!exitBWarned && t > 4f)
         {
             exitBWarned = true;
-            tm.ui.ShowWarning("Exit B is blocked: DO NOT USE it. Leave through Exit A and stay low under the smoke.");
+            tm.ui.ShowWarning("Boxes are blocking Exit B: DO NOT USE it. Leave through Exit A and stay low under the smoke.");
         }
 
         // Only if the trainee walks toward Exit B: remind them it is blocked (at most every 8 s).
@@ -870,7 +910,7 @@ public class FireDrillExtras : MonoBehaviour
             if (d.magnitude < 2f)
             {
                 lastExitBNear = t;
-                tm.ui.ShowWarning("Exit B is blocked: DO NOT USE it. Turn around and leave through Exit A.");
+                tm.ui.ShowWarning("Boxes are blocking Exit B. Turn around and leave through Exit A.");
             }
         }
 

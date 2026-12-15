@@ -106,7 +106,16 @@ public static class SuzanAITests
         if (ok) Debug.Log($"[AI Tests] Test {t.n} PASS ({ms} ms): {answer}");
         else Debug.LogWarning($"[AI Tests] Test {t.n} FAIL ({ms} ms): {answer}");
         index++;
-        Next();
+        // The server accepts one question per second, so wait a little before the next test.
+        double at = EditorApplication.timeSinceStartup + 1.5;
+        EditorApplication.CallbackFunction wait = null;
+        wait = () =>
+        {
+            if (EditorApplication.timeSinceStartup < at) return;
+            EditorApplication.update -= wait;
+            Next();
+        };
+        EditorApplication.update += wait;
     }
 
     static void Finish()

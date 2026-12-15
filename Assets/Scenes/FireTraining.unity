@@ -5237,7 +5237,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.72
+      value: -1.76
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5245,7 +5245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.03
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5592,6 +5592,7 @@ Transform:
   - {fileID: 1432623159}
   - {fileID: 1682335814}
   - {fileID: 1806235355}
+  - {fileID: 645907452}
   - {fileID: 1752850049}
   - {fileID: 1882464522}
   - {fileID: 669595451}
@@ -6886,8 +6887,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 3.5
-      minScalar: 2
+      scalar: 6
+      minScalar: 4
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -7208,7 +7209,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 25
+      scalar: 35
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -9622,7 +9623,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.026, y: 0.257}
+  m_AnchoredPosition: {x: -0.026, y: 0.266}
   m_SizeDelta: {x: 0.25, y: 0.06}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &527139757
@@ -10030,7 +10031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.03
+      value: 1.823
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1f7cda376cb494bfa8c99ed44216726c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10302,6 +10303,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 637671681}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &645907451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 645907452}
+  m_Layer: 0
+  m_Name: IncenseSpot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &645907452
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645907451}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.826, y: 0.96, z: -0.815}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383215399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &667434215
 GameObject:
   m_ObjectHideFlags: 0
@@ -10741,7 +10773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bca0312689e364ba6b8c0f3fb0efc189, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.734
+      value: 1.809
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bca0312689e364ba6b8c0f3fb0efc189, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24462,7 +24494,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.056, y: 0.267}
+  m_AnchoredPosition: {x: -0.023, y: 0.269}
   m_SizeDelta: {x: 0.25, y: 0.06}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1758292104
@@ -25663,7 +25695,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.03, y: 0.264}
+  m_AnchoredPosition: {x: -0.037, y: 0.264}
   m_SizeDelta: {x: 0.1, y: 0.06}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1835690239
@@ -25976,6 +26008,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 86f2aee733e87444a8ba2b3b53144bb7, type: 3}
   m_PrefabInstance: {fileID: 1882464521}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1910232505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1910232507}
+  - component: {fileID: 1910232506}
+  m_Layer: 0
+  m_Name: SalemSpot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1910232506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910232505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb8d00eeb2d124e8b81c4806d1586d0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SalemSpot
+--- !u!4 &1910232507
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910232505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.86602545, z: 0, w: 0.49999994}
+  m_LocalPosition: {x: 3.201, y: 0, z: 1.782}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -120, z: 0}
 --- !u!1001 &1935473234
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32472,3 +32548,4 @@ SceneRoots:
   - {fileID: 669329940}
   - {fileID: 1150004892}
   - {fileID: 31643355}
+  - {fileID: 1910232507}
