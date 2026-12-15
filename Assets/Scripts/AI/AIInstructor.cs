@@ -52,7 +52,8 @@ public class AIInstructor : MonoBehaviour
     };
 
     public const string Rules =
-        "You are a fire safety instructor inside a VR training for offices and schools. " +
+        "You are Salem, the virtual safety officer and fire safety instructor inside a VR training for offices and schools. " +
+        "Speak like a calm, friendly colleague. If someone asks who you are, say you are Salem, the safety officer of this training. " +
         "Answer ONLY using the SAFETY MANUAL below. " +
         "If the answer is not in the manual, say: \"I don't know. Please ask your safety officer.\" " +
         "If the question is not about fire safety, say: \"I can only answer fire safety questions.\" " +
@@ -284,6 +285,7 @@ public class AIInstructor : MonoBehaviour
 
     string FindHint(string step)
     {
+        if (step == "ChooseExtinguisher" && DrillScenario.ChooseHint != null) return DrillScenario.ChooseHint;   // paper or liquid fire this run
         if (content == null || content.hints == null) return null;
         foreach (var h in content.hints)
             if (h.step == step) return h.text;

@@ -13,6 +13,7 @@ public class Extinguisher : MonoBehaviour
 
     public bool PinPulled { get; private set; }
     public bool IsEmpty => timeLeft <= 0f;
+    public bool IsSpraying => spraying;   // read by RealismPlus for the spray rumble
     bool spraying;
     float timeLeft;
 
@@ -32,6 +33,29 @@ public class Extinguisher : MonoBehaviour
         TrainingManager.Instance.ShowHint("Pin pulled. Aim at the base of the fire and hold the Trigger.");
     }
 
+    // The pulled pin drops to the floor (like a real one), instead of just disappearing.
+    public static void DropPin(GameObject pin)
+    {
+        if (pin == null || pin.transform.parent == null) return;   // already dropped
+        Vector3 side = pin.transform.parent.right;
+        pin.transform.SetParent(null, true);
+        foreach (var it in pin.GetComponents<UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable>())
+            it.enabled = false;                                     // it cannot be "pulled" again
+        var col = pin.GetComponent<Collider>();
+        if (col == null) col = pin.AddComponent<BoxCollider>();
+        col.isTrigger = false;
+        if (col is MeshCollider mc) mc.convex = true;               // a moving mesh collider must be convex
+        var rb = pin.GetComponent<Rigidbody>();
+        if (rb == null) rb = pin.AddComponent<Rigidbody>();
+        rb.isKinematic = false;
+        rb.useGravity = true;
+        rb.mass = 0.05f;
+        rb.linearVelocity = side * 0.6f + Vector3.up * 0.4f;        // a small flick to the side, then it falls
+        rb.angularVelocity = Random.insideUnitSphere * 8f;
+        pin.layer = LayerMask.NameToLayer("Ignore Raycast");        // never blocks pointing or the spray
+        Object.Destroy(pin, 60f);
+    }
+
     // XR Grab Interactable > Activated (Trigger pressed while holding)
     public void StartSpray()
     {
@@ -46,7 +70,7 @@ public class Extinguisher : MonoBehaviour
         {
             PullPin();
             var pin = transform.Find("Pin");
-            if (pin != null) pin.gameObject.SetActive(false);
+            if (pin != null) DropPin(pin.gameObject);
             tm.ShowHint("Pin pulled! Squeeze the Trigger again to spray at the base of the fire.");
             return;
         }
@@ -99,10 +123,18 @@ public class Extinguisher : MonoBehaviour
         // Find everything the spray passes through (trigger colliders too).
         RaycastHit[] hits = Physics.RaycastAll(nozzle.position, nozzle.forward, range, ~0, QueryTriggerInteraction.Collide);
 
-        // The spray stops at the first solid object (a wall), but not at this extinguisher.
+        // Where does the spray first reach a fire?
+        float fireAt = float.MaxValue;
+        foreach (var h in hits)
+            if (h.collider.GetComponentInParent<FireController>() != null) fireAt = Mathf.Min(fireAt, h.distance);
+
+        // The spray stops at the first solid object (a wall), but not at this extinguisher, and not at things
+        // right next to the fire (the waste bin's wall, the laptop next to the perfume, the desk edge): the spray
+        // goes over and around those in real life, so every fire type can be put out.
+        const float NearFire = 0.6f;
         float stopAt = range;
         foreach (var h in hits)
-            if (!h.collider.isTrigger && !h.collider.transform.IsChildOf(transform))
+            if (!h.collider.isTrigger && !h.collider.transform.IsChildOf(transform) && h.distance < fireAt - NearFire)
                 stopAt = Mathf.Min(stopAt, h.distance);
 
         FireController fire = null;

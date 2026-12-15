@@ -37,8 +37,8 @@ public class TrainingUI : MonoBehaviour
     {
         startPanel.SetActive(false);
         instructionsPanel.SetActive(true);
-        stepText.text = title;
-        instructionText.text = text;
+        Lang.Show(stepText, title);         // English or Arabic (Lang.cs)
+        Lang.Show(instructionText, text);
     }
 
     [Header("Message box colours")]
@@ -64,25 +64,39 @@ public class TrainingUI : MonoBehaviour
         feedbackPanel.SetActive(true);
         if (correct)
         {
-            feedbackText.text = text;
+            Lang.Show(feedbackText, text);
             SetBox(goodBox);
         }
         else
         {
-            feedbackText.text = "<b>WARNING!</b>\n" + text;
+            Lang.Show(feedbackText, "<b>WARNING!</b>\n" + text);
             SetBox(badBox);
         }
         feedbackText.color = Color.white;
         Play(correct ? correctClip : wrongClip);
+        VoiceGuide.SayLine(text, true);   // Salem says it (English or Arabic), if a clip exists
+    }
+
+    // The fire has started: a red FIRE! box that blinks under the step panel. No buzzer and no voice,
+    // because Salem is already saying what caught fire.
+    public void ShowFireAlert(string text)
+    {
+        feedbackPanel.SetActive(true);
+        Lang.Show(feedbackText, "<b>FIRE!</b>\n" + text);
+        feedbackText.color = Color.white;
+        SetBox(badBox);
+        StopAllCoroutines();
+        StartCoroutine(Blink());
     }
 
     // Smoke warnings: red box that blinks, no buzzer (the buzzer is only for wrong choices).
     public void ShowWarning(string text)
     {
         feedbackPanel.SetActive(true);
-        feedbackText.text = "<b>WARNING!</b>\n" + text;
+        Lang.Show(feedbackText, "<b>WARNING!</b>\n" + text);
         feedbackText.color = Color.white;
         SetBox(badBox);
+        VoiceGuide.SayLine(text, true);
         StopAllCoroutines();
         StartCoroutine(Blink());
     }
@@ -97,21 +111,40 @@ public class TrainingUI : MonoBehaviour
         SetBox(badBox);
     }
 
-    public void ShowHint(string text)
+    public void ShowHint(string text, bool queueVoice = false)
     {
         feedbackPanel.SetActive(true);
         StopAllCoroutines();
-        feedbackText.text = "Hint: " + text;
+        Lang.Show(feedbackText, "Hint: " + text);
+        if (queueVoice) VoiceGuide.SayLineQueued(text);   // important hints wait for Salem to finish
+        else VoiceGuide.SayLine(text, false);              // other hints are spoken only when Salem is not already talking
         feedbackText.color = hintColor;
         SetBox(hintBox);
     }
+
+    bool reportEnlarged;
 
     public void ShowReport(string text)
     {
         instructionsPanel.SetActive(false);
         feedbackPanel.SetActive(false);
         reportPanel.SetActive(true);
-        reportText.text = text;
+        Lang.Show(reportText, text);
+        // The report is longer now (score, coworker, quiz, confidence): a bigger board with a taller text area,
+        // RESTART a little lower, and the text may shrink a bit so the last line always stays above RESTART.
+        if (!reportEnlarged)
+        {
+            reportEnlarged = true;
+            reportPanel.transform.localScale *= 1.3f;
+            var rt = reportText.rectTransform;
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 0f);
+            rt.sizeDelta = new Vector2(Mathf.Max(rt.sizeDelta.x, 880f), 500f);
+            var restart = reportPanel.transform.Find("Btn_Restart") as RectTransform;
+            if (restart != null) restart.anchoredPosition = new Vector2(restart.anchoredPosition.x, -300f);
+        }
+        reportText.enableAutoSizing = true;
+        reportText.fontSizeMin = Mathf.Min(reportText.fontSizeMin, 16f);
+        reportText.overflowMode = TMPro.TextOverflowModes.Overflow;
     }
 
     void Play(AudioClip clip)

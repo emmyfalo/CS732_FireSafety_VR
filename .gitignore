@@ -73,3 +73,21 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local / personal files (not part of the project)
+.DS_Store
+.writetest
+.plastic/*.bak
+__pycache__/
+*.blend1
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+quest_log.txt
+LocalBackend/records*.csv
+LocalBackend/next_trainee.txt
+LocalBackend/mac_ip.txt
+LocalBackend/server_log.txt
+# Big media: kept on the laptop, not in git
+/Demo/*.mp4
+/Demo/Clips/
+/Docs/Demo/

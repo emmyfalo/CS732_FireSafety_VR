@@ -58,11 +58,18 @@ public class FireController : MonoBehaviour
     {
         if (!burning || tooBigSent) return;
 
-        if (agent == ExtinguisherType.Water)
+        var verdict = DrillScenario.Rate(agent);   // depends on this run's fire type
+        if (verdict == AgentVerdict.Wrong)
         {
             Intensity += waterGrowPower * dt;
-            TrainingManager.Instance.RecordMistake("Sprayed water on an electrical fire");
-            Hint("Water on an electrical fire makes it worse and can shock you!");
+            TrainingManager.Instance.RecordMistake(DrillScenario.SprayMistake);
+            Hint(DrillScenario.SprayWrongHint);
+        }
+        else if (verdict == AgentVerdict.Weak)
+        {
+            // CO2 on burning paper: it knocks the flames down a little but does not cool, so it works badly.
+            if (atBase) Intensity -= baseHitPower * 0.3f * dt;
+            Hint(DrillScenario.SprayWeakHint);
         }
         else if (atBase)
         {
