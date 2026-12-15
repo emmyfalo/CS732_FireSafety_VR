@@ -170,6 +170,7 @@ public class Coworker : MonoBehaviour
         zone.center = new Vector3(0f, 0.8f, 0.05f);
         zone.height = 1.3f;
         zone.radius = 0.3f;
+        SafetyOfficer.IgnoreExtinguishers(zone);   // walking out, he must not knock an extinguisher over
         var it = zg.AddComponent<XRSimpleInteractable>();
         it.colliders.Clear();
         it.colliders.Add(zone);
