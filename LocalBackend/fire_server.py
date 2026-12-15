@@ -54,6 +54,9 @@ SCOPE_NOTE = (
     "contradict the manual. Explain WHY in simple words. Answer in 2 or 3 SHORT sentences, under 45 words in total. "
     "Questions about the alarm (including how to turn it off: explain that you must never turn it off during a fire), "
     "the room, where things are, the exits, the extinguishers, or the fire in this drill are allowed: use THIS TRAINING ROOM in the manual. "
+    "The manual only describes THIS TRAINING ROOM. If asked about the rest of the building (for example how many "
+    "extinguishers, exits, floors or people the whole building has), reply exactly: I don't know. Please ask your safety officer. "
+    "Whenever you name an extinguisher for an electrical fire, also say that water must never be used on it. "
     "Only refuse questions that are clearly not about safety (for example geography, sport, maths, or "
     "entertainment) with: I can only answer fire safety questions."
 )
@@ -135,6 +138,28 @@ def log(line):
 _last_request = 0.0
 
 
+# What the trainee should do next in each step (matches TrainingStep in TrainingManager.cs).
+STEP_GUIDE = {
+    "Welcome": "press Start Training on the start panel.",
+    "Inspection": "look around the office and find the fire hazards: point at each one and press Grip.",
+    "RaiseAlarm": "press the red FIRE ALARM button near Exit A first, before fighting the fire.",
+    "ChooseExtinguisher": "pick the right extinguisher for this fire from the wall.",
+    "Extinguish": "use PASS: pull the pin, aim low at the BASE of the fire, squeeze, and sweep side to side. "
+                  "Only evacuate if the extinguisher is empty or the fire grows too big.",
+    "Evacuate": "warn anyone who has not heard the alarm, stay low under the smoke, and leave through Exit A "
+                "to the assembly point.",
+    "Report": "read your report at the assembly point.",
+}
+
+
+def step_note(context):
+    m = re.search(r"Current step:\s*(\w+)", context or "")
+    if not m or m.group(1) not in STEP_GUIDE:
+        return ""
+    return (f"\n\nTHE TRAINEE IS NOW IN STEP '{m.group(1)}'. If they ask what to do now or next, tell them to "
+            + STEP_GUIDE[m.group(1)] + " Do not tell them to do a later step yet.")
+
+
 def ask_model(question, context):
     payload = {
         "model": MODEL,
@@ -142,7 +167,7 @@ def ask_model(question, context):
         "keep_alive": "60m",    # keep the model loaded, so answers stay fast
         "options": {"temperature": 0.1, "num_predict": 140},
         "messages": [
-            {"role": "system", "content": (context or FALLBACK_RULES) + SCOPE_NOTE},
+            {"role": "system", "content": (context or FALLBACK_RULES) + SCOPE_NOTE + step_note(context)},
             {"role": "user", "content": question},
         ],
     }
@@ -465,6 +490,10 @@ class FireHandler(BaseHTTPRequestHandler):
         if not answer:
             answer = "I don't know. Please ask your safety officer."
         answer = shorten(answer)
+        # Safety net: an electrical-fire answer must always warn against water.
+        if re.search(r"electric", fixed, re.I) and re.search(r"co2|powder|extinguisher", answer, re.I) \
+                and "water" not in answer.lower():
+            answer = answer.rstrip() + " Never use water on an electrical fire: it conducts electricity."
         log(f"Answer:   {answer}   ({time.time() - started:.1f} s)")
         self.send_json(200, answer)
 
