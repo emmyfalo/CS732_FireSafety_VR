@@ -533,7 +533,11 @@ public class FireDrillExtras : MonoBehaviour
             if (e == null || grabs[i] == null || grabs[i].isSelected) continue;
             var rb = e.GetComponent<Rigidbody>();
             if (rb == null || rb.isKinematic) continue;
-            if (Vector3.Distance(e.transform.position, homePos[i]) > snapDistance) continue;
+            bool neverGrabbed = rb.constraints != RigidbodyConstraints.None;   // Extinguisher.OnGrabbed clears them
+            float away = Vector3.Distance(e.transform.position, homePos[i]);
+            // Not touched yet but off its bracket (something bumped it): put it straight back on the wall.
+            if (neverGrabbed && away > 0.03f) away = 0f;
+            if (away > snapDistance) continue;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.isKinematic = true;

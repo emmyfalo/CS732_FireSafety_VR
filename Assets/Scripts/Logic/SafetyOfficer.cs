@@ -71,6 +71,16 @@ public class SafetyOfficer : MonoBehaviour
         AddRepeatZone();
     }
 
+    // A pointing zone is a solid collider (the controller ray needs that), so tell physics it must not touch
+    // the extinguishers: otherwise a zone placed close to the wall can knock one onto the floor.
+    public static void IgnoreExtinguishers(Collider zone)
+    {
+        if (zone == null) return;
+        foreach (var e in FindObjectsByType<Extinguisher>(FindObjectsSortMode.None))
+            foreach (var c in e.GetComponentsInChildren<Collider>(true))
+                Physics.IgnoreCollision(zone, c, true);
+    }
+
     // Point at Salem and press Grip: he says his last sentence again (for anyone who missed it).
     void AddRepeatZone()
     {
@@ -81,6 +91,7 @@ public class SafetyOfficer : MonoBehaviour
         zone.center = new Vector3(0f, 0.95f, 0f);
         zone.height = 1.9f;
         zone.radius = 0.28f;
+        IgnoreExtinguishers(zone);   // his pointing zone must never push an extinguisher off the wall
         var it = zg.AddComponent<XRSimpleInteractable>();
         it.colliders.Clear();
         it.colliders.Add(zone);
