@@ -82,15 +82,17 @@ Salem is a hybrid instructor:
 - **Headset:** we fixed more than 20 problems that only appeared in the headset (full list in the report, Section 5.1).
 - **AI:** all seven test cases passed in the headset (report, Section 5.3). `AI_Test_Results.md` is an earlier automatic run in the editor with the server off. Test 6 failed there because the training hadn't started yet.
 - **User testing:** three testers used an earlier version. Their main finding was that people skip reading, so we added spoken instructions.
-- **Records:** 6 finished drills by 4 people.
+- **Records:** all 10 finished drills by 5 people (5 in English, 5 in Arabic, all three fire types).
 
   | Measure | Result |
   |---|---|
-  | Average score | 80/100 |
-  | Quiz, before → after | 4.2 → 5.0 out of 6 |
-  | Confidence, before → after | 3.3 → 4.7 out of 5 |
+  | Average score | 82/100 |
+  | Quiz, before → after | 4.0 → 5.4 out of 6 |
+  | Confidence, before → after | 3.4 → 4.8 out of 5 |
   | Runs where the coworker was warned | 100% |
   | Frame rate | Steady 72 FPS, with 0–0.1% slow frames |
+
+  Every run: [Docs/Screenshots/records_table.png](Docs/Screenshots/records_table.png) (outside testers shown as Tester 1–3).
 
 ## Known limitations
 
